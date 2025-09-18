@@ -1,0 +1,30 @@
+﻿@model WeatherAppMvc.Models.WeatherResponse
+
+<div class="container mt-5">
+    <h2 class="mb-3"> Værapp</h2>
+
+    <form method="post" class="mb-3">
+        <input type="text"
+               name="city"
+               placeholder="Skriv bynavn"
+               class="form-control mb-2"
+               maxlength="50"
+               required />
+        <button type="submit" class="btn btn-primary">Hent vær</button>
+    </form>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+
+    @if (Model != null)
+    {
+        <div class="card p-3">
+            <h4>@Model.name</h4>
+            <p>Temperatur: @Model.main.temp °C</p>
+            <p>Fuktighet: @Model.main.humidity %</p>
+            <p>Forhold: @Model.weather[0].description</p>
+        </div>
+    }
+</div>
